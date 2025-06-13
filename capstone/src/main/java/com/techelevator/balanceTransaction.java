@@ -28,7 +28,7 @@ public class balanceTransaction {
 
     public void deductBalance(BigDecimal itemPrice){
         //System.out.println("balance is: " + currentBalance);
-        //System.out.println("price is: " + itemPrice);
+        System.out.println("price is: " + itemPrice);
         currentBalance = currentBalance.subtract(itemPrice);
 
     }

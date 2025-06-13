@@ -6,22 +6,21 @@ import java.util.Scanner;
 
 public class Application {
 	public static void main(String[] args){
-
 		Application app = new Application();
 		app.run();
-
 	}
 
 
 	static File inventoryFile = new File("vendingmachine.csv");
 	public void run() {
-		BigDecimal placeHolder = new BigDecimal(1);
-		String purchaseChoice = "";
 		//BigDecimal itemPrice = new BigDecimal(0);
+		//BigDecimal placeHolder = new BigDecimal(1);
+
 		logGenerator logFile = new logGenerator();
 
 		Scanner keyboardInput = new Scanner(System.in);
 		String userChoice;
+		String purchaseChoice = "";
 
 		//inventory class
 		Inventory newStuff = new Inventory();
@@ -76,6 +75,7 @@ public class Application {
 								}
 
 								BigDecimal itemPrice = newStuff.getInventory(inventoryFile,purchaseChoice);
+
 								// deduct the current balance method from balance class
 								management.deductBalance(itemPrice);
 								logFile.generateLog(management.getCurrentBalance(), purchaseChoice, inventoryFile, itemPrice);

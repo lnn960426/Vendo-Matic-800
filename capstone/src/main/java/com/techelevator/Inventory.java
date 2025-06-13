@@ -44,13 +44,10 @@ public class Inventory {
                 BigDecimal price = new BigDecimal(parts[2]);
                 inventoryCount.put(slotNumber, count);
                 System.out.println(slotNumber + " " + itemName + " " + price + " qty: " + inventoryCount.get(slotNumber));
-
-
             }
         }catch (FileNotFoundException e) {
             System.out.println("Error: File not found " + e.getMessage());
         }
-
     }
 
 
@@ -63,14 +60,12 @@ public class Inventory {
                 line = rawInput.nextLine();
                 fileInput.add(line);
 
-
                 String[] parts = line.split("\\|");
 
                 String slotNumber = parts[0];
                 inventoryCount.put(slotNumber, count);
                 String itemName = parts[1];
                 BigDecimal price = new BigDecimal(parts[2]);
-
 
                 if (userChoice.equals(slotNumber)) {
                     //System.out.println("You selected: " + itemName);
@@ -79,7 +74,6 @@ public class Inventory {
                     //System.out.println("There are " + inventoryCount.get(slotNumber) + " left");
                     return price;
                 }
-
             }
         } catch (FileNotFoundException e) {
             System.out.println("Error: File not found " + e.getMessage());
