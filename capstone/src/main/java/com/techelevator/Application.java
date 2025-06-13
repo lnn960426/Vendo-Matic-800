@@ -17,7 +17,7 @@ public class Application {
 	public void run() {
 		BigDecimal placeHolder = new BigDecimal(1);
 		String purchaseChoice = "";
-		BigDecimal itemPrice = new BigDecimal(0);
+		//BigDecimal itemPrice = new BigDecimal(0);
 		logGenerator logFile = new logGenerator();
 
 		Scanner keyboardInput = new Scanner(System.in);
@@ -28,19 +28,6 @@ public class Application {
 
 		//balance transaction class
 		balanceTransaction management = new balanceTransaction();
-
-//		//message class
-//
-//		System.out.println("\nWelcome to Vendo-Matic 800!");
-//
-//		System.out.println("(1) Display Vending Machine Items");
-//		System.out.println("(2) Purchase");
-//		System.out.println("(3) Exit");
-//		System.out.println("(4) Print out sales report (hidden)");
-//
-//		System.out.println("What would you like to do?");
-//		userChoice = keyboardInput.nextLine();
-
 
 		// the selection
 
@@ -70,7 +57,6 @@ public class Application {
 						String userInput = keyboardInput.nextLine();
 						switch (userInput) {
 							case ("1"):
-								System.out.println("Current money provided: $" + management.getCurrentBalance());
 								management.insertMoneyLoop();
 								break;
 
@@ -78,13 +64,24 @@ public class Application {
 								//Slot Number message
 								System.out.println("Please enter the slotNumber");
 								purchaseChoice = keyboardInput.nextLine().toUpperCase();
+								newStuff.getInventory(inventoryFile,purchaseChoice);
+
+								if(!newStuff.itemExists(purchaseChoice)){
+									System.out.println("This is a invalid slot number.");
+									break;
+
+								} else if (newStuff.itemSoldOut(purchaseChoice)) {
+									System.out.println("Sorry, this item is SOLD OUT");
+									break;
+								}
+
+								BigDecimal itemPrice = newStuff.getInventory(inventoryFile,purchaseChoice);
 								// deduct the current balance method from balance class
 								management.deductBalance(itemPrice);
 								logFile.generateLog(management.getCurrentBalance(), purchaseChoice, inventoryFile, itemPrice);
 
+
 							case ("3"):
-
-
 								//Purchase success message
 								System.out.println("Purchase successful!");
 
@@ -95,7 +92,7 @@ public class Application {
 								// return change
 								management.returnChange();
 								purchaseMenu = false;
-								logFile.generateLog(management.getCurrentBalance(), purchaseChoice, inventoryFile, itemPrice);
+								//logFile.generateLog(management.getCurrentBalance(), purchaseChoice, inventoryFile, itemPrice);
 								break;
 						}
 					}
@@ -110,9 +107,10 @@ public class Application {
 					//logFile.generateLog(management.getCurrentBalance(), purchaseChoice, inventoryFile, itemPrice);
 					System.out.println("this is the sales report");
 					break;
+
+				}
 			}
 		}
-	}
 	}
 
 

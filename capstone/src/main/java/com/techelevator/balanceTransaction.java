@@ -27,8 +27,8 @@ public class balanceTransaction {
     }
 
     public void deductBalance(BigDecimal itemPrice){
-        System.out.println("balance is: " + currentBalance);
-        System.out.println("price is: " + itemPrice);
+        //System.out.println("balance is: " + currentBalance);
+        //System.out.println("price is: " + itemPrice);
         currentBalance = currentBalance.subtract(itemPrice);
 
     }
@@ -42,7 +42,7 @@ public class balanceTransaction {
 
         while(inserting){
 
-            //System.out.println("Current money provided: $" + getCurrentBalance());
+            System.out.println("Current money provided: $" + getCurrentBalance());
             System.out.println("Insert money($1, $2, $5, or $10) | type B to go back");
 
             String moneyInsert = input.nextLine();

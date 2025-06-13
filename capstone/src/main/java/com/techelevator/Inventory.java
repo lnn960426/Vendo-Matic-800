@@ -17,7 +17,14 @@ public class Inventory {
 
     }
 
+    public boolean itemExists(String slotNumber){
+        return inventoryCount.containsKey(slotNumber);
 
+    }
+
+    public boolean itemSoldOut(String slotNumber){
+        return inventoryCount.get(slotNumber) == 0;
+    }
 
     // Option 1: menu display
     public void displayItems(File inventoryFile) {
@@ -48,7 +55,7 @@ public class Inventory {
 
 
     //option 2: Purchase item
-    public BigDecimal getInventory(File inventoryFile, String userChoice,boolean itemInStock) {
+    public BigDecimal getInventory(File inventoryFile, String userChoice) {
         String line;
 
         try (Scanner rawInput = new Scanner(inventoryFile)) {
@@ -64,16 +71,12 @@ public class Inventory {
                 String itemName = parts[1];
                 BigDecimal price = new BigDecimal(parts[2]);
 
-                if(itemInStock = false){
-                    System.out.println("The item you trying to purchase is OUT OF STOCK");
-                }
-
 
                 if (userChoice.equals(slotNumber)) {
-                    System.out.println("You selected: " + itemName);
-                    System.out.println("The Price: $" + price);
+                    //System.out.println("You selected: " + itemName);
+                    //System.out.println("The Price: $" + price);
                     inventoryCount.put(slotNumber,inventoryCount.get(slotNumber)-1);
-                    System.out.println("There are " + inventoryCount.get(slotNumber) + " left");
+                    //System.out.println("There are " + inventoryCount.get(slotNumber) + " left");
                     return price;
                 }
 
