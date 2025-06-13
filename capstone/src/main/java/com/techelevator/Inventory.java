@@ -63,6 +63,10 @@ public class Inventory {
                 String itemName = parts[1];
                 BigDecimal price = new BigDecimal(parts[2]);
 
+                if(itemInStock = false){
+                    System.out.println("The item you trying to purchase is OUT OF STOCK");
+                }
+
 
                 if (userChoice.equals(slotNumber)) {
                     System.out.println("You selected: " + itemName);
@@ -72,7 +76,6 @@ public class Inventory {
                     return price;
                 }
 
-
             }
         } catch (FileNotFoundException e) {
             System.out.println("Error: File not found " + e.getMessage());
@@ -81,5 +84,30 @@ public class Inventory {
         return null;
     }
 
+        //message display
+        public void itemMessageDisplay( String userChoice) {
 
-    }
+                    //item message
+                    itemMessage candyMessage = new candy();
+                    if(userChoice.contains("A")){
+                        System.out.println(candyMessage.itemDispenseMessage());
+                    } else if (userChoice.contains("B")) {
+                        itemMessage chipMessage = new chips();
+                        System.out.println(chipMessage.itemDispenseMessage());
+                    } else if (userChoice.contains("C")) {
+                        itemMessage drinkMessage = new drink();
+                        System.out.println(drinkMessage.itemDispenseMessage());
+                    } else if (userChoice.contains("D")) {
+                        itemMessage gumMessage = new gum();
+                        System.out.println(gumMessage.itemDispenseMessage());
+                    }
+
+                }
+
+            }
+
+
+
+
+
+

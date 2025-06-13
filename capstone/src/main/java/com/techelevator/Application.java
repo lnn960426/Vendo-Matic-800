@@ -5,13 +5,6 @@ import java.math.BigDecimal;
 import java.util.Scanner;
 
 public class Application {
-	boolean itemInStock;
-
-	public final String displayItem = "1";
-	public final String makePurchase = "2";
-	public final String exitNow = "3";
-	public final String hiddenMenu = "4";
-
 	public static void main(String[] args){
 
 		Application app = new Application();
@@ -31,6 +24,8 @@ public class Application {
 
 		//balance transaction class
 		balanceTransaction management = new balanceTransaction();
+
+		//message class
 
 			System.out.println("Welcome to Vendo-Matic 800!");
 
@@ -65,6 +60,10 @@ public class Application {
 
 					//Purchase success message
 					System.out.println("Purchase successful!");
+
+					//Item message
+					newStuff.itemMessageDisplay(purchaseChoice);
+
 					System.out.println("Your remaining balance: $" + management.getCurrentBalance());
 					// return change
 					management.returnChange();
