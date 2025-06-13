@@ -33,22 +33,31 @@ public class balanceTransaction {
     }
 
     // feed money method
-    public void insertMoney(BigDecimal itemPrice){
+    public void insertMoneyLoop(){
 
         //insert money (user input)
         Scanner input = new Scanner(System.in);
+        boolean inserting = true;
 
-        //Accept coins until that balance match or more than the itemPrice
-        while(currentBalance.compareTo(itemPrice) < 0){
-             System.out.println("Type 1 to insert $1. Current balance: $" + currentBalance);
-             String userInput = input.nextLine();
+        while(inserting){
 
-             if(userInput.equals("1")){
-                    addMoney(BigDecimal.ONE);
-                } else {
-                    System.out.println("Invalid input. Only $1 bill/coin are accepted");
-                }
+            //System.out.println("Current money provided: $" + getCurrentBalance());
+            System.out.println("Insert money($1, $2, $5, or $10) | type B to go back");
+
+            String moneyInsert = input.nextLine();
+
+            //go back to main menu
+            if(moneyInsert.equalsIgnoreCase("B")){
+                inserting = false;
+            } else if(moneyInsert.equals("1") || moneyInsert.equals("2") || moneyInsert.equals("5") || moneyInsert.equals("10")){
+
+                BigDecimal amountInsert = new BigDecimal(moneyInsert);
+                addMoney(amountInsert);
+            } else{
+                System.out.println("Invalid amount. Please insert $1, $2, $5, or $10");
             }
+
+        }
 
         }
 
