@@ -33,8 +33,9 @@ public class Inventory {
                 String slotNumber = parts[0];
                 String itemName = parts[1];
                 BigDecimal price = new BigDecimal(parts[2]);
+                inventoryCount.put(slotNumber, count);
+                System.out.println(slotNumber + " " + itemName + " " + price + " qty: " + inventoryCount.get(slotNumber));
 
-                System.out.println(slotNumber + " " + itemName + " " + price);
 
             }
         }catch (FileNotFoundException e) {
@@ -47,8 +48,6 @@ public class Inventory {
     //option 2: Purchase item
     public BigDecimal getInventory(File inventoryFile, String userChoice,boolean itemInStock) {
         String line;
-        //System.out.println("Please enter the slotNumber");
-        //String userChoice = userInput.nextLine().toUpperCase();
 
         try (Scanner rawInput = new Scanner(inventoryFile)) {
             while (rawInput.hasNextLine()) {
