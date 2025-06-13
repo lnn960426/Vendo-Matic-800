@@ -11,18 +11,44 @@ public class Inventory {
     private final Scanner userInput = new Scanner(System.in);
     Map<String, Integer> inventoryCount = new HashMap<>();
     Integer count = 5;
-
+    boolean itemInStock;
 
     public Inventory() {
 
     }
 
-    public void getInventory(File inventoryFile, String userChoice) {
+    // Option 1: menu display
+    public void displayItems(File inventoryFile) {
+        String line;
+        //System.out.println("Make your choice");
+        //String userChoice = userInput.nextLine().toUpperCase();
+        boolean valid;
+        try (Scanner rawInput = new Scanner(inventoryFile)) {
+            while (rawInput.hasNextLine()) {
+                line = rawInput.nextLine();
+                fileInput.add(line);
+
+                String[] parts = line.split("\\|");
+
+                String slotNumber = parts[0];
+                String itemName = parts[1];
+                BigDecimal price = new BigDecimal(parts[2]);
+
+                System.out.println(slotNumber + " " + itemName + " " + price);
+
+            }
+        }catch (FileNotFoundException e) {
+            System.out.println("Error: File not found " + e.getMessage());
+        }
+
+    }
+
+
+    //option 2: Purchase item
+    public BigDecimal getInventory(File inventoryFile, String userChoice,boolean itemInStock) {
         String line;
         //System.out.println("Please enter the slotNumber");
         //String userChoice = userInput.nextLine().toUpperCase();
-
-
 
         try (Scanner rawInput = new Scanner(inventoryFile)) {
             while (rawInput.hasNextLine()) {
@@ -41,44 +67,19 @@ public class Inventory {
                 if (userChoice.equals(slotNumber)) {
                     System.out.println("You selected: " + itemName);
                     System.out.println("The Price: $" + price);
-                    inventoryCount.put(slotNumber,count--);
-                    System.out.println("There are " + inventoryCount.get(slotNumber) + "left");
+                    inventoryCount.put(slotNumber,inventoryCount.get(slotNumber)-1);
+                    System.out.println("There are " + inventoryCount.get(slotNumber) + " left");
+                    return price;
                 }
 
-                System.out.println("would you like to buy this item?");
 
             }
         } catch (FileNotFoundException e) {
             System.out.println("Error: File not found " + e.getMessage());
 
-        }  //System.out.println(fileInput);
-
+        }        //System.out.println(fileInput);
+        return null;
     }
 
-    public void displayItems(File inventoryFile) {
-        String line;
-        //System.out.println("Make your choice");
-        //String userChoice = userInput.nextLine().toUpperCase();
-        boolean valid;
-        try (Scanner rawInput = new Scanner(inventoryFile)) {
-            while (rawInput.hasNextLine()) {
-                line = rawInput.nextLine();
-                fileInput.add(line);
-
-                String[] parts = line.split("\\|");
-
-                String slotNumber = parts[0];
-                String itemName = parts[1];
-                BigDecimal price = new BigDecimal(parts[2]);
-
-
-                System.out.println(slotNumber + " " + itemName + " " + price);
-
-            }
-        }catch (FileNotFoundException e) {
-            System.out.println("Error: File not found " + e.getMessage());
-        }
-
-        }
 
     }
