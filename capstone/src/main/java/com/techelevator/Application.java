@@ -18,6 +18,7 @@ public class Application {
 		BigDecimal placeHolder = new BigDecimal(1);
 		String purchaseChoice = "";
 		BigDecimal itemPrice = new BigDecimal(0);
+		logGenerator logFile = new logGenerator();
 
 		Scanner keyboardInput = new Scanner(System.in);
 		String userChoice;
@@ -77,10 +78,12 @@ public class Application {
 								//Slot Number message
 								System.out.println("Please enter the slotNumber");
 								purchaseChoice = keyboardInput.nextLine().toUpperCase();
-
-							case ("3"):
 								// deduct the current balance method from balance class
 								management.deductBalance(itemPrice);
+								logFile.generateLog(management.getCurrentBalance(), purchaseChoice, inventoryFile, itemPrice);
+
+							case ("3"):
+
 
 								//Purchase success message
 								System.out.println("Purchase successful!");
@@ -92,6 +95,7 @@ public class Application {
 								// return change
 								management.returnChange();
 								purchaseMenu = false;
+								logFile.generateLog(management.getCurrentBalance(), purchaseChoice, inventoryFile, itemPrice);
 								break;
 						}
 					}
@@ -102,6 +106,8 @@ public class Application {
 					break;
 
 				case ("4"):
+					//logGenerator logFile = new logGenerator();
+					//logFile.generateLog(management.getCurrentBalance(), purchaseChoice, inventoryFile, itemPrice);
 					System.out.println("this is the sales report");
 					break;
 			}

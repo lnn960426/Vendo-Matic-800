@@ -17,6 +17,8 @@ public class Inventory {
 
     }
 
+
+
     // Option 1: menu display
     public void displayItems(File inventoryFile) {
         String line;
