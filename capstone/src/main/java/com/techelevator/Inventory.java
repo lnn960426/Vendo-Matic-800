@@ -2,7 +2,6 @@ package com.techelevator;
 
 import java.io.File;
 import java.io.FileNotFoundException;
-import java.io.IOException;
 import java.math.BigDecimal;
 import java.util.*;
 
@@ -118,17 +117,17 @@ public class Inventory {
         public void itemMessageDisplay( String userChoice) {
 
                     //item message
-                    itemMessage candyMessage = new candy();
+                    ItemMessage candyMessage = new Candy();
                     if(userChoice.contains("A")){
                         System.out.println(candyMessage.itemDispenseMessage());
                     } else if (userChoice.contains("B")) {
-                        itemMessage chipMessage = new chips();
+                        ItemMessage chipMessage = new Chips();
                         System.out.println(chipMessage.itemDispenseMessage());
                     } else if (userChoice.contains("C")) {
-                        itemMessage drinkMessage = new drink();
+                        ItemMessage drinkMessage = new Drink();
                         System.out.println(drinkMessage.itemDispenseMessage());
                     } else if (userChoice.contains("D")) {
-                        itemMessage gumMessage = new gum();
+                        ItemMessage gumMessage = new Gum();
                         System.out.println(gumMessage.itemDispenseMessage());
                     }
 

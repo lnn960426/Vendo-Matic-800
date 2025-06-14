@@ -5,19 +5,16 @@ import java.io.IOException;
 import java.io.PrintWriter;
 import java.io.File;
 import java.math.BigDecimal;
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
-import java.time.format.DateTimeFormatterBuilder;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Scanner;
 
 
-public class logGenerator {
+public class LogGenerator {
 
 
-    public logGenerator() {
+    public LogGenerator() {
 
     }
 

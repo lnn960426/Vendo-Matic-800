@@ -1,11 +1,10 @@
 package com.techelevator;
 
-public class gum extends itemMessage{
-
+public class Drink extends ItemMessage {
     @Override
     public  String itemDispenseMessage(){
 
-        return "Chew Chew, Yum!";
+        return "Glug Glug,Yum!";
 
 
     }

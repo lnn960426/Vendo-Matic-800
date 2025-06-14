@@ -3,7 +3,7 @@ package com.techelevator;
 import java.math.BigDecimal;
 import java.util.Scanner;
 
-public class balanceTransaction {
+public class BalanceTransaction {
 
     private BigDecimal currentBalance = BigDecimal.ZERO;
 
@@ -27,8 +27,7 @@ public class balanceTransaction {
     }
 
     public void deductBalance(BigDecimal itemPrice){
-        //System.out.println("balance is: " + currentBalance);
-        System.out.println("price is: " + itemPrice);
+        System.out.println("price is: " + itemPrice + ", press 3 to finish transaction");
         currentBalance = currentBalance.subtract(itemPrice);
 
     }

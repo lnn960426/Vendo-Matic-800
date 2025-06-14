@@ -16,7 +16,7 @@ public class Application {
 		//BigDecimal itemPrice = new BigDecimal(0);
 		//BigDecimal placeHolder = new BigDecimal(1);
 
-		logGenerator logFile = new logGenerator();
+		LogGenerator logFile = new LogGenerator();
 
 		Scanner keyboardInput = new Scanner(System.in);
 		String userChoice;
@@ -26,7 +26,7 @@ public class Application {
 		Inventory newStuff = new Inventory();
 
 		//balance transaction class
-		balanceTransaction management = new balanceTransaction();
+		BalanceTransaction management = new BalanceTransaction();
 
 		// Main menu
 		while (true) {
@@ -102,7 +102,7 @@ public class Application {
 								management.deductBalance(itemPrice);
 
 								logFile.generateLog(management.getCurrentBalance(), purchaseChoice, inventoryFile, itemPrice);
-
+								break;
 
 							case ("3"):
 								//Purchase success message

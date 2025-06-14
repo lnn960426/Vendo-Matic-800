@@ -1,12 +1,14 @@
 package com.techelevator;
 
-public class candy extends itemMessage{
+public class Chips extends ItemMessage {
+
     @Override
     public  String itemDispenseMessage(){
 
-        return "Munch Munch Yum!";
+        return "Crunch Crunch, Yum!";
 
 
     }
+
 
 }
