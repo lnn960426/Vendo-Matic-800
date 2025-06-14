@@ -1,9 +1,14 @@
 package com.techelevator;
 
+import java.io.*;
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
-public class BalanceTransaction {
+public class BalanceTransaction implements Loggable{
 
     private BigDecimal currentBalance = BigDecimal.ZERO;
 
@@ -33,7 +38,7 @@ public class BalanceTransaction {
     }
 
     // feed money method
-    public void insertMoneyLoop(){
+    public void insertMoneyLoop(String purchaseChoice, BigDecimal itemPrice, String itemName){
 
         //insert money (user input)
         Scanner input = new Scanner(System.in);
@@ -53,6 +58,7 @@ public class BalanceTransaction {
 
                 BigDecimal amountInsert = new BigDecimal(moneyInsert);
                 addMoney(amountInsert);
+                generateLog(getCurrentBalance(), purchaseChoice, "FEED MONEY", amountInsert, itemPrice);
             } else{
                 System.out.println("Invalid amount. Please insert $1, $2, $5, or $10");
             }
@@ -88,4 +94,44 @@ public class BalanceTransaction {
 
     }
 
+    //implements Loggable interface
+@Override
+    public void generateLog(BigDecimal balance, String purchaseChoice, String actionOrItemName, BigDecimal amountInsert, BigDecimal itemPrice){
+            //Determine and format date/time
+            LocalDateTime dateTime = LocalDateTime.now();
+            DateTimeFormatter formatDate = DateTimeFormatter.ofPattern("MM/dd/yyyy HH:mm:ss a");
+            String formattedDate = dateTime.format(formatDate);
+            try {
+                File logFile = new File("log.txt");
+
+                //do not overwrite log file if one already exists
+                if (!logFile.exists()) {
+                    logFile.createNewFile();
+                }
+                if (actionOrItemName.contains("GIVE")){
+                    try (FileWriter logPrinter = new FileWriter(logFile, true)) {
+                        logPrinter.append(formattedDate);
+                        logPrinter.append(" " + actionOrItemName);
+                        logPrinter.append(" $" + balance);
+                        logPrinter.append(" $0.00\n");
+
+                    } catch (FileNotFoundException e) {
+                        System.out.println("File does not exist");
+                    }
+                }else if (actionOrItemName.contains("FEED")){
+                    try (FileWriter logPrinter = new FileWriter(logFile, true)) {
+                        logPrinter.append(formattedDate);
+                        logPrinter.append(" " + actionOrItemName);
+                        logPrinter.append(" $" + amountInsert + ".00");
+                        logPrinter.append(" $" + balance + ".00\n");
+
+                    } catch (FileNotFoundException e) {
+                        System.out.println("File does not exist");
+                    }
+                }
+            } catch (IOException e) {
+                System.out.println("File failed to create");
+            }
+    }
 }
+

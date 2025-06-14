@@ -2,7 +2,7 @@ package com.techelevator;
 
 import java.io.File;
 import java.math.BigDecimal;
-import java.util.Scanner;
+import java.util.*;
 
 public class Application {
 	public static void main(String[] args){
@@ -13,14 +13,15 @@ public class Application {
 
 	static File inventoryFile = new File("vendingmachine.csv");
 	public void run() {
-		//BigDecimal itemPrice = new BigDecimal(0);
-		//BigDecimal placeHolder = new BigDecimal(1);
-
-		LogGenerator logFile = new LogGenerator();
 
 		Scanner keyboardInput = new Scanner(System.in);
 		String userChoice;
 		String purchaseChoice = "";
+
+		//keep track of sales
+		Integer sold = 0;
+		Map<String, Integer> sales = new HashMap<>();
+
 
 		//inventory class
 		Inventory newStuff = new Inventory();
@@ -59,7 +60,9 @@ public class Application {
 						//Feed Money
 						switch (userInput) {
 							case ("1"):
-								management.insertMoneyLoop();
+								BigDecimal itemPrice = newStuff.getInventory(inventoryFile,purchaseChoice);
+								String itemName = newStuff.getItemName(inventoryFile,purchaseChoice);
+								management.insertMoneyLoop(purchaseChoice, itemPrice, itemName);
 								break;
 
 							//Select product
@@ -68,7 +71,7 @@ public class Application {
 								purchaseChoice = keyboardInput.nextLine().toUpperCase();
 
 								//load inventory
-								BigDecimal itemPrice = newStuff.getInventory(inventoryFile,purchaseChoice);
+								itemPrice = newStuff.getInventory(inventoryFile,purchaseChoice);
 
 								// check if the balance is enough to purchase
 								if(management.getCurrentBalance().compareTo(itemPrice) < 0) {
@@ -101,12 +104,14 @@ public class Application {
 								// if all check passed, deduct the current balance method from balance class
 								management.deductBalance(itemPrice);
 
-								logFile.generateLog(management.getCurrentBalance(), purchaseChoice, inventoryFile, itemPrice);
+								//log purchase
+								itemName = newStuff.getItemName(inventoryFile,purchaseChoice);
+								newStuff.generateLog(management.getCurrentBalance(), purchaseChoice, itemName, null , itemPrice);
 								break;
 
 							case ("3"):
 								//Purchase success message
-								String itemName = newStuff.getItemName(inventoryFile,purchaseChoice);
+								itemName = newStuff.getItemName(inventoryFile,purchaseChoice);
 
 								System.out.println("Purchase successful!");
 								System.out.println("Enjoy your " + itemName + " XD!");
@@ -114,12 +119,19 @@ public class Application {
 								//Item message
 								newStuff.itemMessageDisplay(purchaseChoice);
 
-								// return change
+								// log and return change
+								itemPrice = newStuff.getInventory(inventoryFile,purchaseChoice);
+								management.generateLog(management.getCurrentBalance(), purchaseChoice, "GIVE CHANGE", null , itemPrice);
 								management.returnChange();
+								//keep track of sale
+								if (!sales.containsKey(purchaseChoice)){
+									sales.put(purchaseChoice, 1);
+								} else{
+									sales.put(purchaseChoice, sales.get(purchaseChoice) + 1);
+								}
 
 								purchaseMenu = false;
 
-								//logFile.generateLog(management.getCurrentBalance(), purchaseChoice, inventoryFile, itemPrice);
 								break;
 						}
 					}
@@ -132,8 +144,31 @@ public class Application {
 					break;
 
 				case ("4"):
-					//logGenerator logFile = new logGenerator();
-					//logFile.generateLog(management.getCurrentBalance(), purchaseChoice, inventoryFile, itemPrice);
+					List<String> names = new ArrayList<>();
+					String itemOne = "a";
+					for (int i = 1; i < 5; i++) {
+						names.add(newStuff.getItemName(inventoryFile, itemOne + i));
+					}
+					itemOne = "b";
+					for (int i = 1; i < 5; i++) {
+						names.add(newStuff.getItemName(inventoryFile, itemOne + i));
+					}
+					itemOne = "c";
+					for (int i = 1; i < 5; i++) {
+						names.add(newStuff.getItemName(inventoryFile, itemOne + i));
+					}
+					itemOne =  "d";
+					for (int i = 1; i < 5; i++) {
+						names.add(newStuff.getItemName(inventoryFile, itemOne + i));
+					}
+					for (String name: names){
+						System.out.println(names);
+					}
+
+
+					SalesReport todaySales = new SalesReport();
+					todaySales.printSalesReport(names);
+
 					System.out.println("this is the sales report");
 					break;
 

@@ -2,10 +2,14 @@ package com.techelevator;
 
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.*;
 
-public class Inventory {
+public class Inventory implements Loggable{
     List<String> fileInput = new ArrayList<>();
     private final Scanner userInput = new Scanner(System.in);
     Map<String, Integer> inventoryCount = new HashMap<>();
@@ -87,6 +91,7 @@ public class Inventory {
                     //inventoryCount.put(slotNumber,inventoryCount.get(slotNumber)-1);
                     return price;
                 }
+
             }
         } catch (FileNotFoundException e) {
             System.out.println("Error: File not found " + e.getMessage());
@@ -130,8 +135,49 @@ public class Inventory {
                         ItemMessage gumMessage = new Gum();
                         System.out.println(gumMessage.itemDispenseMessage());
                     }
-
                 }
+
+    @Override
+    public void generateLog(BigDecimal balance, String purchaseChoice, String actionOrItemName, BigDecimal amountInsert, BigDecimal itemPrice){
+        LocalDateTime dateTime = LocalDateTime.now();
+        DateTimeFormatter formatDate = DateTimeFormatter.ofPattern("MM/dd/yyyy HH:mm:ss a");
+        String formattedDate = dateTime.format(formatDate);
+        try {
+            String line;
+            List<String> fileInput = new ArrayList<>();
+            File logFile = new File("log.txt");
+            if (!logFile.exists()) {
+                logFile.createNewFile();
+            }
+            try (FileWriter logPrinter = new FileWriter(logFile, true)) {
+                logPrinter.append(formattedDate);
+                logPrinter.append(" " + actionOrItemName);
+                logPrinter.append(" " + purchaseChoice);
+                logPrinter.append(" $" + itemPrice);
+                logPrinter.append(" $" + balance + "\n");
+
+            } catch (FileNotFoundException e) {
+                System.out.println("File does not exist");
+            }
+        } catch (IOException e) {
+            System.out.println("File failed to create");
+        }
+    }
+   /* public List<String> getAllNames(File inventoryFile){
+        List<String> allNames = new ArrayList<>();
+        try (Scanner nameReader = new Scanner(inventoryFile)){
+            String line = nameReader.nextLine();
+
+            allNames.add(line.split("\\|").toString());
+
+
+            return allNames;
+
+        }catch (IOException e){
+
+        }
+        return allNames;
+    }*/
 
             }
 
