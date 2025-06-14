@@ -83,12 +83,12 @@ public class Inventory implements Loggable{
                 String itemName = parts[1];
                 BigDecimal price = new BigDecimal(parts[2]);
 
-                if(!inventoryCount.containsKey(slotNumber)){
+              if(!inventoryCount.containsKey(slotNumber)){
                     inventoryCount.put(slotNumber,count);
                 }
 
                 if (userChoice.equals(slotNumber)) {
-                    //inventoryCount.put(slotNumber,inventoryCount.get(slotNumber)-1);
+                    inventoryCount.put(slotNumber,inventoryCount.get(slotNumber)-1);
                     return price;
                 }
 
@@ -97,7 +97,7 @@ public class Inventory implements Loggable{
             System.out.println("Error: File not found " + e.getMessage());
 
         }        //System.out.println(fileInput);
-        return null;
+        return BigDecimal.ZERO;
     }
 
 
@@ -118,7 +118,26 @@ public class Inventory implements Loggable{
             return "Unknown item";
         }
 
-        //message display
+    //for report Qty
+        public BigDecimal getItemPrice(File inventoryFile, String slotNumber) {
+            try (Scanner rawInput = new Scanner(inventoryFile)) {
+                while (rawInput.hasNextLine()) {
+
+                String[] parts = rawInput.nextLine().split("\\|");
+                if(parts[0].equalsIgnoreCase(slotNumber)){
+                    return new BigDecimal(parts[2]);
+                }
+            }
+        } catch (FileNotFoundException e) {
+            System.out.println("Error: File not found " + e.getMessage());
+
+        }
+        return BigDecimal.ZERO;
+    }
+
+
+
+    //message display
         public void itemMessageDisplay( String userChoice) {
 
                     //item message

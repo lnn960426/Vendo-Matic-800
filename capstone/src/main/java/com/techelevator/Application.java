@@ -123,6 +123,7 @@ public class Application {
 								itemPrice = newStuff.getInventory(inventoryFile,purchaseChoice);
 								management.generateLog(management.getCurrentBalance(), purchaseChoice, "GIVE CHANGE", null , itemPrice);
 								management.returnChange();
+
 								//keep track of sale
 								if (!sales.containsKey(purchaseChoice)){
 									sales.put(purchaseChoice, 1);
@@ -144,33 +145,88 @@ public class Application {
 					break;
 
 				case ("4"):
-					List<String> names = new ArrayList<>();
-					String itemOne = "a";
-					for (int i = 1; i < 5; i++) {
-						names.add(newStuff.getItemName(inventoryFile, itemOne + i));
-					}
-					itemOne = "b";
-					for (int i = 1; i < 5; i++) {
-						names.add(newStuff.getItemName(inventoryFile, itemOne + i));
-					}
-					itemOne = "c";
-					for (int i = 1; i < 5; i++) {
-						names.add(newStuff.getItemName(inventoryFile, itemOne + i));
-					}
-					itemOne =  "d";
-					for (int i = 1; i < 5; i++) {
-						names.add(newStuff.getItemName(inventoryFile, itemOne + i));
-					}
-					for (String name: names){
-						System.out.println(names);
-					}
+					//List<String> names = new ArrayList<>();
+					List<String> salesReport = new ArrayList<>();
+					int originalQTY = 5;
+					BigDecimal totalSales = BigDecimal.ZERO;
 
+					String[] products = {"a","b","c","d"};
+
+					for (String product : products){
+						for (int i = 1; i < 5; i++) {
+							String slot = product + i;
+							String name = newStuff.getItemName(inventoryFile, slot);
+							int remainingQty = newStuff.inventoryCount.getOrDefault(slot,originalQTY);
+							int soldABCD = originalQTY - remainingQty;
+
+							salesReport.add(name + "|" + soldABCD);
+
+							if(soldABCD > 0){
+								BigDecimal price = newStuff.getItemPrice(inventoryFile,slot);
+								if(price !=null){
+									totalSales = totalSales.add(price.multiply(BigDecimal.valueOf(soldABCD)));
+
+								}
+							}
+
+						}
+						for (String saleLine: salesReport){
+							System.out.println(saleLine);
+						}
+					}
 
 					SalesReport todaySales = new SalesReport();
-					todaySales.printSalesReport(names);
+					todaySales.printSalesReport(salesReport,totalSales);
 
-					System.out.println("this is the sales report");
+					System.out.println("\nPress 3 to get the sales report");
 					break;
+
+//
+//
+//
+//					String itemOne = "a";
+//					for (int i = 1; i < 5; i++) {
+//						String slot = itemOne + i;
+//						String name = newStuff.getItemName(inventoryFile,slot);
+//						int remainingQty = newStuff.inventoryCount.getOrDefault(slot,originalQTY);
+//						int soldA = originalQTY - remainingQty;
+//						names.add(name);
+//						salesReport.add(name + "|" + soldA);
+//						totalSales = totalSales.add(newStuff.getInventory(inventoryFile,userChoice));
+//					}
+//					itemOne = "b";
+//					for (int i = 1; i < 5; i++) {
+//						String slot = itemOne + i;
+//						String name = newStuff.getItemName(inventoryFile,slot);
+//						int remainingQty = newStuff.inventoryCount.getOrDefault(slot,originalQTY);
+//						int soldB = originalQTY - remainingQty;
+//						names.add(name);
+//						salesReport.add(name + "|" + soldB);
+//						totalSales = totalSales.add(newStuff.getInventory(inventoryFile,userChoice));
+//					}
+//					itemOne = "c";
+//					for (int i = 1; i < 5; i++) {
+//						String slot = itemOne + i;
+//						String name = newStuff.getItemName(inventoryFile,slot);
+//						int remainingQty = newStuff.inventoryCount.getOrDefault(slot,originalQTY);
+//						int soldC = originalQTY - remainingQty;
+//						names.add(name);
+//						salesReport.add(name + "|" + soldC);
+//						totalSales = totalSales.add(newStuff.getInventory(inventoryFile,userChoice));
+//					}
+//					itemOne =  "d";
+//					for (int i = 1; i < 5; i++) {
+//						String slot = itemOne + i;
+//						String name = newStuff.getItemName(inventoryFile,slot);
+//						int remainingQty = newStuff.inventoryCount.getOrDefault(slot,originalQTY);
+//						int soldD = originalQTY - remainingQty;
+//						names.add(name);
+//						salesReport.add(name + "|" + soldD);
+//						totalSales = totalSales.add(newStuff.getInventory(inventoryFile,userChoice));
+//					}
+
+
+
 
 				}
 			}
