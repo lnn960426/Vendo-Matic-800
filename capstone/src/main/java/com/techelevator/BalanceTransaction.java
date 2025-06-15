@@ -24,6 +24,10 @@ public class BalanceTransaction implements Loggable{
         return remainingChange;
     }
 
+    public void setCurrentBalance(BigDecimal balance){
+        this.currentBalance = balance;
+    }
+
 
 
     //adding the money to the machine
