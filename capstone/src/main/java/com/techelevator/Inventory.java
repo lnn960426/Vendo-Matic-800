@@ -12,14 +12,16 @@ import java.util.*;
 public class Inventory implements Loggable{
     List<String> fileInput = new ArrayList<>();
     //private final Scanner userInput = new Scanner(System.in);
-    Map<String, Integer> inventoryCount = new HashMap<>();
+    public Map<String, Integer> inventoryCount = new HashMap<>();
 
     Integer count = 5;
     //boolean itemInStock;
 
+
     public Inventory() {
 
-    }
+        }
+
 
     public boolean itemExists(String slotNumber){
         return inventoryCount.containsKey(slotNumber);
@@ -32,6 +34,8 @@ public class Inventory implements Loggable{
 
     // Option 1: menu display
     public void displayItems(File inventoryFile) {
+
+
         String line;
 
         try (Scanner rawInput = new Scanner(inventoryFile)) {
@@ -62,6 +66,7 @@ public class Inventory implements Loggable{
                 }
 
                 System.out.println(slotNumber + " " + itemName + " " + price + " " + stockStatus);
+
             }
         }catch (FileNotFoundException e) {
             System.out.println("Error: File not found " + e.getMessage());
@@ -175,9 +180,9 @@ public class Inventory implements Loggable{
                 logPrinter.append(" " + purchaseChoice);
                 logPrinter.append(" $" + itemPrice);
                 logPrinter.append(" $" + balance + "\n");
-                fileInput.add(purchaseChoice);
+                //fileInput.add(purchaseChoice);
 
-                SalesReport testing = new SalesReport(fileInput);
+                //SalesReport testing = new SalesReport(fileInput);
 
             } catch (FileNotFoundException e) {
                 System.out.println("File does not exist");
