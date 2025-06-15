@@ -11,10 +11,11 @@ import java.util.*;
 
 public class Inventory implements Loggable{
     List<String> fileInput = new ArrayList<>();
-    private final Scanner userInput = new Scanner(System.in);
+    //private final Scanner userInput = new Scanner(System.in);
     Map<String, Integer> inventoryCount = new HashMap<>();
+
     Integer count = 5;
-    boolean itemInStock;
+    //boolean itemInStock;
 
     public Inventory() {
 
@@ -83,15 +84,15 @@ public class Inventory implements Loggable{
                 String itemName = parts[1];
                 BigDecimal price = new BigDecimal(parts[2]);
 
-              if(!inventoryCount.containsKey(slotNumber)){
+           if(!inventoryCount.containsKey(slotNumber)){
                     inventoryCount.put(slotNumber,count);
                 }
 
+
                 if (userChoice.equals(slotNumber)) {
-                    inventoryCount.put(slotNumber,inventoryCount.get(slotNumber)-1);
+                   // inventoryCount.put(slotNumber,inventoryCount.get(slotNumber)-1);
                     return price;
                 }
-
             }
         } catch (FileNotFoundException e) {
             System.out.println("Error: File not found " + e.getMessage());
@@ -174,6 +175,9 @@ public class Inventory implements Loggable{
                 logPrinter.append(" " + purchaseChoice);
                 logPrinter.append(" $" + itemPrice);
                 logPrinter.append(" $" + balance + "\n");
+                fileInput.add(purchaseChoice);
+
+                SalesReport testing = new SalesReport(fileInput);
 
             } catch (FileNotFoundException e) {
                 System.out.println("File does not exist");
@@ -182,23 +186,7 @@ public class Inventory implements Loggable{
             System.out.println("File failed to create");
         }
     }
-   /* public List<String> getAllNames(File inventoryFile){
-        List<String> allNames = new ArrayList<>();
-        try (Scanner nameReader = new Scanner(inventoryFile)){
-            String line = nameReader.nextLine();
-
-            allNames.add(line.split("\\|").toString());
-
-
-            return allNames;
-
-        }catch (IOException e){
-
-        }
-        return allNames;
-    }*/
-
-            }
+}
 
 
 

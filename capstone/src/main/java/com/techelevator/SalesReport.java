@@ -6,13 +6,24 @@ import java.io.IOException;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
 public class SalesReport {
 
+    private List<String>newSales = new ArrayList<>();
+
     public SalesReport() {
 
+    }
+
+    public SalesReport(List newSales){
+        this.newSales = newSales;
+    }
+
+    public List<String> getNewSales() {
+        return newSales;
     }
 
     public void printSalesReport(List<String> sales, BigDecimal totalSales) {

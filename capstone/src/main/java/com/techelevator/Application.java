@@ -1,6 +1,9 @@
 package com.techelevator;
 
 import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.FileReader;
+import java.io.IOException;
 import java.math.BigDecimal;
 import java.util.*;
 
@@ -19,8 +22,8 @@ public class Application {
 		String purchaseChoice = "";
 
 		//keep track of sales
-		Integer sold = 0;
 		Map<String, Integer> sales = new HashMap<>();
+
 
 
 		//inventory class
@@ -145,88 +148,80 @@ public class Application {
 					break;
 
 				case ("4"):
-					//List<String> names = new ArrayList<>();
+
 					List<String> salesReport = new ArrayList<>();
+					List<String> boughtItems = new ArrayList<>();
 					int originalQTY = 5;
+
+					SalesReport todaySales = new SalesReport();
+
+					try(Scanner logReader = new Scanner("log.txt")){
+						while (logReader.hasNextLine()){
+							String line = logReader.nextLine();
+
+							if ((line.contains("FEED")) || (line.contains("GIVE"))){
+								continue;
+							}
+							String[] parts = line.split(" ");
+							if (parts.length < 6){
+								continue;
+							}
+							System.out.println(parts[5].toString());
+							System.out.println(parts[6].toString());
+							if (parts[5].length() == 2){
+								System.out.println("inside parts 5");
+								boughtItems.add(parts[5]);
+							} else if (parts[6].length() == 2){
+								System.out.println("inside parts 6");
+								boughtItems.add(parts[6]);
+							}
+
+						}
+						System.out.println(boughtItems.toString());
+
+
+
+					}
+
+/*
 					BigDecimal totalSales = BigDecimal.ZERO;
 
 					String[] products = {"a","b","c","d"};
+
+
 
 					for (String product : products){
 						for (int i = 1; i < 5; i++) {
 							String slot = product + i;
 							String name = newStuff.getItemName(inventoryFile, slot);
-							int remainingQty = newStuff.inventoryCount.getOrDefault(slot,originalQTY);
+
+							int remainingQty = newStuff.inventoryCount.getOrDefault(slot, originalQTY);
 							int soldABCD = originalQTY - remainingQty;
+
 
 							salesReport.add(name + "|" + soldABCD);
 
-							if(soldABCD > 0){
-								BigDecimal price = newStuff.getItemPrice(inventoryFile,slot);
-								if(price !=null){
+							if (soldABCD > 0) {
+								BigDecimal price = newStuff.getItemPrice(inventoryFile, slot);
+								if (price != null) {
 									totalSales = totalSales.add(price.multiply(BigDecimal.valueOf(soldABCD)));
 
 								}
 							}
 
-						}
+
+
+							}
+
 						for (String saleLine: salesReport){
 							System.out.println(saleLine);
 						}
 					}
 
-					SalesReport todaySales = new SalesReport();
 					todaySales.printSalesReport(salesReport,totalSales);
 
 					System.out.println("\nPress 3 to get the sales report");
-					break;
-
-//
-//
-//
-//					String itemOne = "a";
-//					for (int i = 1; i < 5; i++) {
-//						String slot = itemOne + i;
-//						String name = newStuff.getItemName(inventoryFile,slot);
-//						int remainingQty = newStuff.inventoryCount.getOrDefault(slot,originalQTY);
-//						int soldA = originalQTY - remainingQty;
-//						names.add(name);
-//						salesReport.add(name + "|" + soldA);
-//						totalSales = totalSales.add(newStuff.getInventory(inventoryFile,userChoice));
-//					}
-//					itemOne = "b";
-//					for (int i = 1; i < 5; i++) {
-//						String slot = itemOne + i;
-//						String name = newStuff.getItemName(inventoryFile,slot);
-//						int remainingQty = newStuff.inventoryCount.getOrDefault(slot,originalQTY);
-//						int soldB = originalQTY - remainingQty;
-//						names.add(name);
-//						salesReport.add(name + "|" + soldB);
-//						totalSales = totalSales.add(newStuff.getInventory(inventoryFile,userChoice));
-//					}
-//					itemOne = "c";
-//					for (int i = 1; i < 5; i++) {
-//						String slot = itemOne + i;
-//						String name = newStuff.getItemName(inventoryFile,slot);
-//						int remainingQty = newStuff.inventoryCount.getOrDefault(slot,originalQTY);
-//						int soldC = originalQTY - remainingQty;
-//						names.add(name);
-//						salesReport.add(name + "|" + soldC);
-//						totalSales = totalSales.add(newStuff.getInventory(inventoryFile,userChoice));
-//					}
-//					itemOne =  "d";
-//					for (int i = 1; i < 5; i++) {
-//						String slot = itemOne + i;
-//						String name = newStuff.getItemName(inventoryFile,slot);
-//						int remainingQty = newStuff.inventoryCount.getOrDefault(slot,originalQTY);
-//						int soldD = originalQTY - remainingQty;
-//						names.add(name);
-//						salesReport.add(name + "|" + soldD);
-//						totalSales = totalSales.add(newStuff.getInventory(inventoryFile,userChoice));
-//					}
-
-
-
+					break;*/
 
 				}
 			}
